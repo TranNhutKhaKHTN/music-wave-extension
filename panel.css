@@ -64,3 +64,16 @@ button.coffee:hover{background:#d9954a}
 @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(200,135,58,.35)}}
 
 [hidden]{display:none!important}
+
+/* điều khoản */
+.legal{font-size:11px;color:var(--muted);text-align:center;margin:14px 0 0}
+.legal a,.mcard a{color:var(--accent)}
+#termsModal{z-index:60}
+#termsModal .msg{margin:0 0 6px;color:var(--muted)}
+.terms-list{padding-left:18px;margin:6px 0}
+.terms-list li{margin:6px 0}
+label.agree{display:flex;justify-content:flex-start;align-items:flex-start;gap:8px;margin:12px 0}
+label.agree span{color:var(--text)}
+label.agree input{flex:0 0 auto;margin-top:2px}
+button.accept{width:100%;background:var(--accent)}
+label.agree>span{flex:1 1 auto;min-width:0;white-space:normal}

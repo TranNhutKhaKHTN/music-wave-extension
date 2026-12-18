@@ -1,6 +1,6 @@
 # 🎵 Music Wave Recorder: thu nhạc thành video sóng nhạc
 
-Extension cho Chrome. Mở bài nhạc (Suno, YouTube…), chọn ảnh, bấm Thu. Sóng nhạc chạy theo bài hát, hết bài bấm Dừng rồi Tải là có video MP4 để đăng YouTube, TikTok, Reels.
+Extension cho Chrome. Mở bài nhạc **của bạn** (ví dụ bài Suno bạn tạo), chọn ảnh, bấm Thu. Sóng nhạc chạy theo bài hát, hết bài bấm Dừng rồi Tải là có video MP4 để đăng YouTube, TikTok, Reels.
 
 Miễn phí, không quảng cáo, không cần tài khoản. Mọi thứ chạy ngay trên máy bạn, không gửi gì lên mạng.
 
@@ -19,7 +19,7 @@ Cần Chrome bản 116 trở lên. Edge cũng dùng được, cài tương tự 
 
 ## 2. Làm video
 
-1. **Mở tab đang có nhạc** (bài Suno, video YouTube…), rồi **bấm icon Music Wave Recorder**. Khung bên phải mở ra và tự kết nối tiếng của tab đó. Bấm phát nhạc là sóng chạy thử luôn.
+1. **Mở tab đang phát nhạc của bạn** (ví dụ bài Suno bạn tạo), rồi **bấm icon Music Wave Recorder**. Khung bên phải mở ra và tự kết nối tiếng của tab đó. Bấm phát nhạc là sóng chạy thử luôn.
 2. **Tải ảnh** làm nền hoặc ảnh bìa.
 3. **Chọn khung hình:**
    - 16:9 cho YouTube
@@ -52,6 +52,16 @@ Cần Chrome bản 116 trở lên. Edge cũng dùng được, cài tương tự 
 | File tải về là .webm | Chrome bản cũ chưa xuất được MP4. Cập nhật Chrome, hoặc đổi sang MP4 bằng HandBrake. |
 | Đóng khung extension giữa chừng | Bản đang thu sẽ mất. Phải thu lại. |
 
-## 5. ☕ Ủng hộ
+## 5. ⚖️ Điều khoản sử dụng
+
+Lần đầu mở, extension yêu cầu bạn tick **đồng ý Điều khoản sử dụng** rồi mới thu được. Tóm tắt:
+
+- Chỉ thu và đăng nhạc **bạn sở hữu hoặc có quyền sử dụng**.
+- Nghiêm cấm reup nội dung có bản quyền khi chưa được phép, mạo danh, đăng nội dung "không chính chủ", ghi âm người khác khi chưa được đồng ý.
+- Phần mềm miễn phí, "nguyên trạng". **Bạn tự chịu trách nhiệm** về nội dung mình tạo và đăng, tác giả được miễn trừ trách nhiệm.
+
+Toàn văn xem ở file `TERMS.md`, hoặc bấm link "Điều khoản sử dụng" ở cuối khung extension.
+
+## 6. ☕ Ủng hộ
 
 Thấy hữu ích thì bấm nút **☕ Gửi cà phê cho tác giả** ở cuối khung extension. Cảm ơn anh em nhiều!

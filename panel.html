@@ -11,7 +11,7 @@
   <details id="guide">
     <summary>❓ Hướng dẫn sử dụng</summary>
     <ol>
-      <li>Mở tab đang phát nhạc (Suno, YouTube…) rồi <b>bấm icon extension</b> ngay trên tab đó. Khung này tự kết nối tiếng của tab, sóng chạy thử luôn.</li>
+      <li>Mở tab đang phát <b>nhạc của bạn</b> (ví dụ bài Suno bạn tạo) rồi <b>bấm icon extension</b> ngay trên tab đó. Khung này tự kết nối tiếng của tab, sóng chạy thử luôn.</li>
       <li><b>Tải ảnh</b> và chọn <b>khung hình</b>: 16:9 cho YouTube, 9:16 cho TikTok/Reels, 1:1 vuông.</li>
       <li>Chọn kiểu sóng, màu, tên bài. <b>Kéo sóng</b> trên khung xem trước để đặt vị trí.</li>
       <li>Tua nhạc về đầu bài, bấm <b>● Thu</b> rồi phát nhạc. Hết bài thì bấm <b>■ Dừng</b>.</li>
@@ -23,7 +23,7 @@
       <li>Trong lúc thu, giữ khung này mở và <b>đừng thu nhỏ cửa sổ Chrome</b>, nếu không video sẽ bị giật. Chuyển qua tab khác thì vẫn được.</li>
       <li>Thu bài khác: mở tab mới rồi bấm icon extension lần nữa. Nguồn “Chọn tab để thu…” thì nhớ bật <i>Chia sẻ cả âm thanh của thẻ</i>.</li>
       <li>Thu bằng micro: khi đeo tai nghe, micro không nghe được nhạc đang phát.</li>
-      <li>Hãy chỉ thu nhạc bạn có quyền sử dụng (nhạc tự làm, nhạc Suno của bạn…).</li>
+      <li><b>Chỉ thu nhạc bạn sở hữu hoặc có quyền sử dụng.</b> Không reup nội dung của người khác. Xem <a href="terms.html" target="_blank">Điều khoản sử dụng</a>.</li>
     </ul>
   </details>
 
@@ -108,6 +108,25 @@
 
   <button id="donateBtn" class="coffee">☕ Gửi cà phê cho tác giả</button>
 
+  <p class="legal">Dùng extension là bạn đồng ý với <a href="terms.html" target="_blank">Điều khoản sử dụng &amp; miễn trừ trách nhiệm</a>.</p>
+
+  <div id="termsModal" class="modal" hidden>
+    <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+      <h2 id="termsTitle">📜 Điều khoản sử dụng</h2>
+      <p class="msg">Trước khi dùng, vui lòng đọc và đồng ý các điểm chính:</p>
+      <ul class="terms-list">
+        <li>Đây là <b>công cụ ghi âm và tạo sóng nhạc</b> chạy trên máy bạn. Tác giả không cung cấp, lưu trữ hay phân phối nội dung nào.</li>
+        <li>Bạn <b>chỉ thu và đăng nhạc mà mình sở hữu hoặc có quyền sử dụng</b>: nhạc tự làm, nhạc đã mua giấy phép, nhạc AI trong phạm vi điều khoản của công cụ đó.</li>
+        <li><b>Nghiêm cấm</b> reup hay đăng lại nội dung có bản quyền khi chưa được phép, mạo danh, "không chính chủ", ghi âm người khác khi chưa được đồng ý, hoặc vượt qua DRM.</li>
+        <li>Phần mềm được cung cấp <b>"nguyên trạng"</b>, miễn phí, không bảo đảm. <b>Bạn tự chịu hoàn toàn trách nhiệm</b> về nội dung bạn tạo và đăng (khiếu nại bản quyền, gỡ video, khoá kênh…). Tác giả được miễn trừ mọi trách nhiệm liên quan.</li>
+        <li>Không thu thập dữ liệu. Không liên kết với Suno, YouTube, Google, TikTok hay Meta.</li>
+      </ul>
+      <p><a href="terms.html" target="_blank">📄 Đọc toàn bộ điều khoản</a></p>
+      <label class="agree"><input type="checkbox" id="termsCheck"> <span>Tôi đã đọc, hiểu và đồng ý với Điều khoản sử dụng &amp; miễn trừ trách nhiệm.</span></label>
+      <button id="termsAccept" class="accept" disabled>Đồng ý và bắt đầu dùng</button>
+    </div>
+  </div>
+
   <div id="donateModal" class="modal" hidden>
     <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
       <button id="donateClose" class="mclose" title="Đóng">✕</button>
@@ -124,5 +143,6 @@
   <script src="draw.js"></script>
   <script src="panel.js"></script>
   <script src="donate.js"></script>
+  <script src="terms.js"></script>
 </body>
 </html>

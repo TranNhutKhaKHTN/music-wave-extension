@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Music Wave Recorder",
   "version": "1.0.0",
-  "description": "Thu âm tab (Suno, YouTube…) hoặc micro, vừa thu vừa tạo sóng nhạc trên ảnh của bạn, xong bấm tải là có video.",
+  "description": "Biến nhạc của bạn thành video sóng nhạc: thu âm thanh tab hoặc micro, sóng nhạc chạy trên ảnh của bạn, xong bấm tải là có video.",
   "minimum_chrome_version": "116",
   "permissions": ["tabCapture", "activeTab", "sidePanel"],
   "action": {
