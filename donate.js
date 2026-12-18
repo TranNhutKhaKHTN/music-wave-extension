@@ -58,19 +58,19 @@ const DONATE = {
   };
   img.src = "assets/donate-qr.png";
 
-  btn.onclick = () => {
-    box.hidden = !box.hidden;
-    if (!box.hidden) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  };
+  // modal: bấm nút mở, đóng bằng ✕ / bấm nền / phím Esc
+  const modal = document.getElementById("donateModal");
+  const show = (on) => (modal.hidden = !on);
+  btn.onclick = () => show(true);
+  document.getElementById("donateClose").onclick = () => show(false);
+  modal.onclick = (e) => { if (e.target === modal) show(false); };
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") show(false); });
 
   // Lần đầu tải video trong phiên → nhắc nhẹ 1 lần
   let nudged = false;
   document.getElementById("list").addEventListener("click", (e) => {
     if (nudged || !e.target.closest("a[download]")) return;
     nudged = true;
-    setTimeout(() => {
-      btn.classList.add("pulse");
-      btn.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 800);
+    setTimeout(() => btn.classList.add("pulse"), 800); // nút luôn hiện, chỉ nháy nhẹ
   });
 })();

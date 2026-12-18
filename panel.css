@@ -44,12 +44,17 @@ input[type=range]{width:auto;flex:0 1 150px;min-width:60px}
 #guide li{margin:4px 0}
 #guide p{margin:8px 0 0}
 
-/* cà phê */
-.donate{text-align:center}
-button.coffee{width:100%;background:#c8873a;font-size:14px;padding:11px}
-#donateBox{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;text-align:left}
+/* cà phê: nút cố định cuối khung + modal QR */
+body{padding-bottom:64px}
+button.coffee{position:fixed;left:12px;right:12px;bottom:10px;z-index:20;background:#c8873a;font-size:14px;padding:11px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+button.coffee:hover{background:#d9954a}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:14px}
+.mcard{position:relative;width:100%;max-width:360px;max-height:100%;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.mcard h2{font-size:15px;text-transform:none;letter-spacing:0;color:var(--text);margin:0 26px 8px 0}
+.mclose{position:absolute;top:8px;right:8px;background:transparent;color:var(--muted);padding:4px 8px;font-size:15px}
+.mclose:hover{color:var(--text)}
 #donateBox .msg{margin:0 0 10px;color:var(--muted)}
-#donateBox img{display:block;width:220px;max-width:100%;margin:0 auto 10px;border-radius:12px}
+#donateBox img{display:block;width:240px;max-width:100%;margin:0 auto 10px;border-radius:12px}
 #donateBox .bank div{display:flex;gap:8px;align-items:center;padding:3px 0}
 #donateBox .bank span{color:var(--muted);min-width:72px}
 #donateBox .bank b{flex:1;word-break:break-all}
