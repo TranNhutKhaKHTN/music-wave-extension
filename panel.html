@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Music Wave Recorder</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <h1>🎵 Music Wave Recorder</h1>
+
+  <details id="guide">
+    <summary>❓ Hướng dẫn sử dụng</summary>
+    <ol>
+      <li>Mở tab đang phát nhạc (Suno, YouTube…) rồi <b>bấm icon extension</b> ngay trên tab đó. Khung này tự kết nối tiếng của tab, sóng chạy thử luôn.</li>
+      <li><b>Tải ảnh</b> và chọn <b>khung hình</b>: 16:9 cho YouTube, 9:16 cho TikTok/Reels, 1:1 vuông.</li>
+      <li>Chọn kiểu sóng, màu, tên bài. <b>Kéo sóng</b> trên khung xem trước để đặt vị trí.</li>
+      <li>Tua nhạc về đầu bài, bấm <b>● Thu</b> rồi phát nhạc. Hết bài thì bấm <b>■ Dừng</b>.</li>
+      <li>Xem lại video bên dưới, bấm <b>⬇ Tải video</b> để lưu vào thư mục Downloads.</li>
+    </ol>
+    <p><b>Lưu ý:</b></p>
+    <ul>
+      <li>Video ghi theo thời gian thực: bài 3 phút thì thu 3 phút.</li>
+      <li>Trong lúc thu, giữ khung này mở và <b>đừng thu nhỏ cửa sổ Chrome</b>, nếu không video sẽ bị giật. Chuyển qua tab khác thì vẫn được.</li>
+      <li>Thu bài khác: mở tab mới rồi bấm icon extension lần nữa. Nguồn “Chọn tab để thu…” thì nhớ bật <i>Chia sẻ cả âm thanh của thẻ</i>.</li>
+      <li>Thu bằng micro: khi đeo tai nghe, micro không nghe được nhạc đang phát.</li>
+      <li>Hãy chỉ thu nhạc bạn có quyền sử dụng (nhạc tự làm, nhạc Suno của bạn…).</li>
+    </ul>
+  </details>
+
+  <canvas id="cv" width="1920" height="1080"></canvas>
+  <div class="bar">
+    <span id="timer">00:00</span>
+    <button id="btnStart" class="primary">● Thu</button>
+    <button id="btnPause" disabled>❚❚</button>
+    <button id="btnStop" disabled>■ Dừng</button>
+  </div>
+  <p id="status"></p>
+
+  <section id="results" hidden>
+    <h2>Video đã thu</h2>
+    <ul id="list"></ul>
+  </section>
+
+  <section>
+    <h2>1. Ảnh &amp; khung hình</h2>
+    <label class="file" id="imgBox"><input type="file" id="imgFile" accept="image/*"><span id="imgName">🖼️ Chọn ảnh nền / ảnh bìa</span></label>
+    <label><span>Khung hình</span>
+      <select id="aspect">
+        <option value="16:9">16:9 YouTube</option>
+        <option value="9:16">9:16 TikTok/Reels</option>
+        <option value="1:1">1:1 Vuông</option>
+      </select></label>
+  </section>
+
+  <section>
+    <h2>2. Nguồn âm thanh</h2>
+    <label><span>Nguồn</span><select id="source"></select></label>
+    <p id="hint" class="hint"></p>
+  </section>
+
+  <section>
+    <h2>3. Kiểu sóng</h2>
+    <label><span>Kiểu</span>
+      <select id="style">
+        <option value="circle">Vòng tròn + ảnh bìa</option>
+        <option value="bars">Cột đáy</option>
+        <option value="mirror">Cột đối xứng giữa</option>
+        <option value="line">Đường thẳng</option>
+        <option value="wave">Đường sóng</option>
+      </select></label>
+    <label><span>Vị trí</span>
+      <select id="pos">
+        <option value="center">Giữa</option>
+        <option value="top">Trên</option>
+        <option value="bottom">Dưới</option>
+        <option value="custom">Tuỳ chỉnh (đã kéo)</option>
+      </select></label>
+    <p class="hint">💡 Kéo sóng trực tiếp trên khung xem trước để đặt vị trí. Vị trí và các tuỳ chọn được nhớ cho lần sau.</p>
+    <label><span>Kích thước</span><input type="range" id="scale" min="0.3" max="1.6" step="0.01" value="1"></label>
+    <label><span>Màu sóng</span><input type="color" id="color" value="#ffffff"></label>
+    <label><span>Màu cầu vồng</span><input type="checkbox" id="rainbow"></label>
+    <label><span>Số cột</span><input type="range" id="count" min="32" max="200" step="2" value="96"></label>
+    <label><span>Độ nhạy</span><input type="range" id="sens" min="0.4" max="2.5" step="0.05" value="1.1"></label>
+    <label><span>Phát sáng</span><input type="checkbox" id="glow" checked></label>
+    <label><span>Hạt bay</span><input type="checkbox" id="particles" checked></label>
+    <label><span>Xoay ảnh bìa</span><input type="checkbox" id="rotate"></label>
+    <label><span>Nền</span>
+      <select id="bgMode"><option value="blur">Ảnh làm mờ</option><option value="sharp">Ảnh giữ nguyên</option></select></label>
+    <label><span>Độ tối nền</span><input type="range" id="dark" min="0" max="0.85" step="0.01" value="0.35"></label>
+  </section>
+
+  <section>
+    <h2>4. Chữ</h2>
+    <label><span>Tên bài</span><input type="text" id="title" placeholder="Tự lấy theo tên tab"></label>
+    <label><span>Ca sĩ</span><input type="text" id="artist" placeholder="Tên ca sĩ"></label>
+  </section>
+
+  <section>
+    <h2>5. Chất lượng video</h2>
+    <label><span>FPS</span><select id="fps"><option>30</option><option>60</option></select></label>
+    <label><span>Bitrate</span>
+      <select id="bitrate">
+        <option value="5">Vừa (5 Mbps)</option>
+        <option value="10" selected>Cao (10 Mbps)</option>
+        <option value="16">Rất cao (16 Mbps)</option>
+      </select></label>
+  </section>
+
+  <section class="donate" id="donate">
+    <button id="donateBtn" class="coffee">☕ Gửi cà phê cho tác giả</button>
+    <div id="donateBox" hidden>
+      <p class="msg"></p>
+      <img alt="Mã QR chuyển khoản" hidden />
+      <div class="bank"></div>
+      <a class="link" target="_blank" rel="noopener" hidden>💛 Ủng hộ qua Ko-fi / PayPal</a>
+    </div>
+  </section>
+
+  <script src="draw.js"></script>
+  <script src="panel.js"></script>
+  <script src="donate.js"></script>
+</body>
+</html>

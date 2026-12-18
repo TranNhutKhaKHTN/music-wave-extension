@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Music Wave Recorder",
+  "version": "1.0.0",
+  "description": "Thu âm tab (Suno, YouTube…) hoặc micro, vừa thu vừa tạo sóng nhạc trên ảnh của bạn, xong bấm tải là có video.",
+  "minimum_chrome_version": "116",
+  "permissions": ["tabCapture", "activeTab", "sidePanel"],
+  "action": {
+    "default_title": "Mở Music Wave Recorder bên cạnh tab này",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "panel.html" }
+}

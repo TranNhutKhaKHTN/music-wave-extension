@@ -1,0 +1,61 @@
+:root{--bg:#0f1115;--panel:#171a21;--line:#262a33;--text:#e7e9ee;--muted:#8a90a0;--accent:#7c5cff;--rec:#ff3b5c}
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:var(--bg);color:var(--text);font:13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font-size:16px;margin:0 0 10px}
+h2{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+section{border-top:1px solid var(--line);padding:10px 0}
+canvas{display:block;width:100%;max-height:55vh;object-fit:contain;background:#000;border-radius:8px;margin:0 auto}
+.bar{display:flex;gap:6px;align-items:center;margin:10px 0 4px}
+#timer{font:600 18px ui-monospace,Menlo,monospace;min-width:70px;font-variant-numeric:tabular-nums}
+body.recording #timer{color:var(--rec)}
+button{background:#2a2f3a;color:#fff;border:0;border-radius:8px;padding:9px 12px;font-weight:600;cursor:pointer;font-size:13px}
+button.primary{background:var(--rec);flex:1}
+button:disabled{opacity:.4;cursor:not-allowed}
+#status{color:var(--muted);min-height:18px;margin:4px 0 8px}
+.hint{color:var(--muted);font-size:12px;margin:6px 0 0}
+label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}
+label>span{color:var(--muted)}
+input[type=range]{width:150px;accent-color:var(--accent)}
+input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
+select,input[type=text]{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:5px 7px;width:170px}
+input[type=color]{width:44px;height:26px;border:1px solid var(--line);border-radius:6px;background:none;padding:0}
+.file{display:block;border:1px dashed #3a4050;border-radius:8px;padding:10px;text-align:center;cursor:pointer;color:var(--muted)}
+.file.ok{border-style:solid;border-color:var(--accent);color:var(--text)}
+.file input{display:none}
+#list{list-style:none;margin:0;padding:0}
+#list li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px}
+#list video{width:100%;border-radius:6px;background:#000;max-height:240px}
+#list .row{display:flex;gap:6px;align-items:center;margin-top:6px}
+#list .name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#list small{color:var(--muted);display:block}
+#list a.dl{background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;padding:8px 12px;font-weight:600}
+/* side panel hẹp: các ô co theo bề ngang */
+html,body{overflow-x:hidden}
+label>span{flex:0 0 auto}
+select,input[type=text]{width:auto;flex:0 1 170px;min-width:0}
+input[type=range]{width:auto;flex:0 1 150px;min-width:60px}
+.bar button{flex:0 0 auto}
+.bar button.primary{flex:1 1 auto;min-width:0}
+
+/* hướng dẫn */
+#guide{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:10px}
+#guide summary{cursor:pointer;font-weight:600}
+#guide ol,#guide ul{padding-left:18px;margin:6px 0;color:var(--text)}
+#guide li{margin:4px 0}
+#guide p{margin:8px 0 0}
+
+/* cà phê */
+.donate{text-align:center}
+button.coffee{width:100%;background:#c8873a;font-size:14px;padding:11px}
+#donateBox{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;text-align:left}
+#donateBox .msg{margin:0 0 10px;color:var(--muted)}
+#donateBox img{display:block;width:220px;max-width:100%;margin:0 auto 10px;border-radius:12px}
+#donateBox .bank div{display:flex;gap:8px;align-items:center;padding:3px 0}
+#donateBox .bank span{color:var(--muted);min-width:72px}
+#donateBox .bank b{flex:1;word-break:break-all}
+#donateBox .bank button{padding:3px 9px;font-size:12px}
+#donateBox a.link{display:inline-block;margin-top:8px;color:var(--accent);font-weight:600;text-decoration:none}
+.pulse{animation:pulse 1.2s ease 2}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(200,135,58,.35)}}
+
+[hidden]{display:none!important}
